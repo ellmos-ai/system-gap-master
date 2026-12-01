@@ -116,7 +116,7 @@ flowchart TD
 | **Safe Reconciler** | Automated 3-way & append reconciler | Manual file cleanup by user | Manual git conflict markers | Dropped messages or DLQ |
 | **Ingress Requirement** | Zero inbound ports required | Outbound HTTPS only | Outbound SSH/HTTPS only | Inbound network ports required |
 | **Dependency Footprint** | Zero external runtime dependencies | Heavy proprietary sync client | Git CLI / libgit2 | Broker daemon + client drivers |
-| **Licensing & Egress** | 100% Permissive MIT / Zero-Egress | Proprietary telemetry | Open-source | Mixed / Enterprise |
+| **Licensing & Egress** | MIT / local by default | Proprietary telemetry | Open-source | Mixed / Enterprise |
 
 ---
 
@@ -427,7 +427,7 @@ Use `--check` for a read-only preview. `snapshots/` and `CONFIG-STATE.md` are de
 
 | Invariant ID | Name / Discipline | Operational Guarantee | Enforcement Mechanism |
 |:---|:---|:---|:---|
-| **INV-LOCAL-01** | **Local-First & Zero Egress** | 100% offline filesystem operations; zero cloud phone-home, telemetry, or external dependency. | Zero external network calls; isolated local path manipulation. |
+| **INV-LOCAL-01** | **Local-First & Zero Egress by Default** | Core filesystem tools and trusted-peer planning run locally without contacting peers. | Optional [SFTP execution](docs/trusted-peer-sftp-executor.md) uses the network for explicitly authorized transfers. |
 | **INV-SEC-02** | **Non-Elevation & User Mode** | Executes safely in unprivileged user space (`RunAsInvoker`) without root or administrator elevation. | Strict user-space process and filesystem permission bounds. |
 | **INV-SLOT-03** | **Machine-Owned Slot Rule** | Each host writes exclusively to its own designated slot (`hosts/<hostname>/`); peer slots are read-only. | Spatial file segregation preventing multi-host merge conflicts by design. |
 | **INV-MSG-04** | **Delete-After-Read Messaging** | Inter-host messages (`messages/to-<host>.md`) are processed and atomically deleted after consumption. | At-most-once delivery guarantee; atomic deletion on ingest. |

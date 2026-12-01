@@ -6,7 +6,7 @@
 > **Canonical Notice:** [NOTICE](NOTICE)
 > **Plain-Text Companion:** [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 > **Contributing Guidelines:** [CONTRIBUTING.md](CONTRIBUTING.md)
-> **Architecture & Privacy:** 100% Local-First, Zero-Egress, Unprivileged User-Mode (`RunAsInvoker`), Fail-Closed
+> **Architecture & Privacy:** Local-First, Zero-Egress by Default, Unprivileged User-Mode (`RunAsInvoker`), Fail-Closed
 
 ---
 
@@ -24,7 +24,7 @@ All direct, optional, and development dependencies utilized across `system-gap-m
 
 | Invariant | Category | Description | Verification Method / Evidence | Status |
 |:---|:---|:---|:---|:---:|
-| `INV-LOCAL-01` | Local-First & Zero Egress | Operates entirely on local filesystems and storage mounts (OneDrive, Dropbox, Syncthing, NAS, or local paths); zero telemetry, zero analytics. | `tests/test_trusted_peer_paths.py`, `tests/test_metadata.py` | **VERIFIED** |
+| `INV-LOCAL-01` | Local-First & Zero Egress by Default | Core filesystem tools and trusted-peer planning run locally. Optional [SFTP execution](docs/trusted-peer-sftp-executor.md) connects to peers for explicitly authorized transfers. | `tests/test_trusted_peer_paths.py`, `tests/test_metadata.py` | **VERIFIED** |
 | `INV-SEC-02` | Unprivileged User-Mode (`RunAsInvoker`) | Executes safely in unprivileged user space without requiring root or administrator elevation. | `SECURITY.md`, `pyproject.toml`, `system_gap_master/conflict_copy_reconciler.py` | **VERIFIED** |
 | `INV-SLOT-03` | Strict Machine-Owned Slot Isolation | Each host writes exclusively to its own designated slot (`hosts/<hostname>/`); peer slots are strictly read-only, preventing multi-machine collision. | `tests/test_instance_manager.py`, `tests/test_config_snapshot.py` | **VERIFIED** |
 | `INV-MSG-04` | Delete-After-Read Direct Messaging | Inter-machine messages (`messages/to-<host>.md`) are processed and atomically removed to enforce at-most-once processing semantics. | `system_gap_master/yard_template/messages/`, `tests/test_republica_transit.py` | **VERIFIED** |
