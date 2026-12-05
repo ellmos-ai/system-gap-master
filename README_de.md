@@ -116,7 +116,7 @@ flowchart TD
 | **Sicherer Reconciler** | Automatischer 3-Wege- & Append-Reconciler | Manuelle Dateibereinigung durch Nutzer | Manuelle Git-Konfliktmarker | Verworfene Nachrichten oder DLQ |
 | **Netzwerk-Ingress** | Keine eingehenden Ports erforderlich | Nur ausgehendes HTTPS | Nur ausgehendes SSH/HTTPS | Eingehende Ports zwingend nötig |
 | **Abhängigkeiten** | Keine externen Laufzeitabhängigkeiten | Schwerer proprietärer Sync-Client | Git-CLI / libgit2 | Broker-Daemon + Client-Treiber |
-| **Lizenzierung & Egress**| 100% Permissive MIT / Zero-Egress | Proprietäre Telemetrie | Open-source | Gemischt / Enterprise-Lizenzen |
+| **Lizenzierung & Egress**| MIT / standardmäßig lokal | Proprietäre Telemetrie | Open-source | Gemischt / Enterprise-Lizenzen |
 
 ---
 
@@ -396,7 +396,7 @@ python scripts/config_snapshot.py all \
 
 | Invariante | Bezeichnung / Disziplin | Betriebliche Garantie | Durchsetzungsmechanismus |
 |:---|:---|:---|:---|
-| **INV-LOCAL-01** | **Local-First & Zero-Egress** | 100 % lokale Dateisystem-Operationen; keinerlei Cloud-Telemetry, Phone-Home oder externe Abhängigkeiten. | Keine ausgehenden Netzwerkaufrufe; isolierte lokale Pfadarithmetik. |
+| **INV-LOCAL-01** | **Local-First & standardmäßig ohne Netzwerkzugriff** | Die Dateisystem-Werkzeuge und die Planung für vertrauenswürdige Gegenstellen laufen lokal und kontaktieren keine Gegenstellen. | Die optionale [SFTP-Ausführung](docs/trusted-peer-sftp-executor_de.md) nutzt das Netzwerk für ausdrücklich autorisierte Übertragungen. |
 | **INV-SEC-02** | **Non-Elevation & Benutzermodus** | Läuft sicher im unprivilegierten Benutzerraum (`RunAsInvoker`) ohne Root- oder Administrator-Rechte. | Strikte Beschränkung auf Benutzerrechte und lokale Dateiberechtigungen. |
 | **INV-SLOT-03** | **Host-eigene Slot-Regel** | Jeder Rechner schreibt ausschließlich in seinen eigenen Slot (`hosts/<hostname>/`); fremde Slots sind schreibgeschützt. | Räumliche Dateitrennung verhindert Rechner-Konflikte konstruktionsbedingt. |
 | **INV-MSG-04** | **Delete-After-Read Nachrichten** | Rechnerübergreifende Nachrichten (`messages/to-<host>.md`) werden nach dem Lesen atomar gelöscht. | At-Most-Once-Verarbeitungsgarantie durch sofortiges Löschen beim Einlesen. |
